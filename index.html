@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Daniel Hussey</title>
-  <meta name="description" content="ML engineer and medical student. Sydney, Australia." />
+  <meta name="description" content="Machine learning and scientific software engineer, and medical student in Sydney. Research, working apps, and writing." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -76,6 +76,15 @@
       margin: 0;
     }
 
+    .header-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      margin-top: 1rem;
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 0.85rem;
+    }
+
     h2 {
       font-family: 'IBM Plex Mono', ui-monospace, monospace;
       font-size: 0.72rem;
@@ -109,6 +118,9 @@
     }
 
     .project-name {
+      margin: 0 0 0.25rem;
+      font-size: 1em;
+      line-height: inherit;
       font-weight: 500;
       letter-spacing: -0.005em;
     }
@@ -120,6 +132,21 @@
     .project-name a:hover {
       color: var(--accent);
     }
+
+    .project-links {
+      margin: -0.5rem 0 0;
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 0.75rem;
+    }
+
+    .other-projects {
+      padding-left: 1.1rem;
+      font-size: 0.95rem;
+    }
+
+    .other-projects li { margin-bottom: 0.9rem; }
+
+    section { scroll-margin-top: 2rem; }
 
     .writing-list {
       list-style: none;
@@ -217,66 +244,104 @@
   <header>
     <h1>Daniel Hussey</h1>
     <p class="tagline">Sydney — code, medicine, the future</p>
+    <nav class="header-links" aria-label="Main navigation">
+      <a href="#research">Research</a>
+      <a href="#building">Building</a>
+      <a href="#writing">Writing</a>
+      <a href="https://danhussey.bearblog.dev/blog/">Blog →</a>
+    </nav>
   </header>
 
   <section>
     <h2>About</h2>
-    <p>I write code, study medicine, and think a lot about the future.</p>
-    <p>I live in Sydney, where I split my time between hospital wards and terminal windows. I'm very interested in AI and want to work at a frontier lab on capable systems and labor automation.</p>
+    <p>I’m a machine learning and scientific software engineer, and a medical student in Sydney.</p>
+    <p>I build research pipelines, benchmarks, and tools across AI, robotics, and medicine. I care about strong baselines, reproducible experiments, and finding out what actually works. I’m especially interested in capable AI systems and labour automation.</p>
     <p>Before medicine I studied mechatronic and space engineering, built software for mines, and analysed connectomes at a neurotech company. I wrote code for a cube-satellite payload (CUAVA-1) that got launched to low earth orbit by SpaceX and JAXA.</p>
   </section>
 
-  <section>
-    <h2>Building &amp; Research</h2>
+  <section id="research">
+    <h2>Selected research</h2>
 
     <div class="project">
-      <div class="project-name"><a href="https://senvaro.com/demo">Senvaro</a></div>
-      <p>AI clinical documentation web app for Australian clinicians. It records consultations in-browser, supports on-device transcription via WebGPU and ONNX runtime where available, uses Azure Speech Services as the default cloud transcription path and fallback when local transcription is unavailable, and runs LLM note generation through Azure-hosted services.</p>
+      <h3 class="project-name"><a href="https://github.com/danhussey/md-compound-prioritisation">Compound prioritisation</a></h3>
+      <p>My MD research: a 91-task retrospective benchmark asking whether language models choose useful compounds under explicit constraints. Frozen data, saved model responses, and reproducible comparisons against conventional methods. Linear SVR still outperformed the best repaired LLM selections.</p>
+      <p class="project-links"><a href="https://github.com/danhussey/md-compound-prioritisation/blob/main/results/paired_bootstrap.csv">Latest comparisons</a> · <a href="https://github.com/danhussey/constrained-compound-prioritisation">Earlier benchmark framework</a></p>
     </div>
 
     <div class="project">
-      <div class="project-name"><a href="https://fact-checker-theta.vercel.app/">Fact Check</a></div>
-      <p>Real-time fact-checking PWA for live audio. It transcribes speech, extracts checkable claims, and shows what's supported, disputed, or uncertain. Built with Next.js, Whisper, Grok, and structured outputs.</p>
+      <h3 class="project-name"><a href="https://github.com/danhussey/endpoint-spaces">Endpoint spaces in language models</a></h3>
+      <p>A mechanistic-interpretability pilot comparing internal gradient subspaces across 13 endpoint families in GPT-2 and Qwen. Matched controls showed that compact geometry is not unique to verbal targets.</p>
+      <p class="project-links"><a href="https://github.com/danhussey/endpoint-spaces/blob/main/docs/is-j-space-special.md">Read the experiment</a></p>
     </div>
 
     <div class="project">
-      <div class="project-name">SpecGuard-Chem</div>
-      <p>LLM safety evaluation framework for medicinal chemistry queries. Temporarily private during the NeurIPS '26 submission process. MD research project supervised by Prof. Thomas Balle (USyd).</p>
+      <h3 class="project-name"><a href="https://github.com/danhussey/brain-cancer-recurrence">Glioma recurrence from MRI</a></h3>
+      <p>A longitudinal MRI research pipeline with patient-level splits, recurrence maps, and interactive quality-control reports. On 12 held-out cases, a simple tumour-distance baseline beat the learned voxel model—a useful negative result.</p>
+      <p class="project-links"><a href="https://danhussey.github.io/brain-cancer-recurrence/examples/ucsd-ptgbm-real-case/">Explore a real pipeline output</a></p>
     </div>
 
     <div class="project">
-      <div class="project-name"><a href="https://github.com/danhussey/connectomic-demo">ABIDE Connectome Classification</a></div>
-      <p>End-to-end ML demo for classifying ASD vs. control subjects from functional connectivity features in ABIDE rs-fMRI data, with XGBoost, SHAP attribution, and cross-site generalisation analysis.</p>
+      <h3 class="project-name"><a href="https://github.com/danhussey/act_implementation">Action Chunking Transformer</a></h3>
+      <p>A PyTorch implementation of robot imitation learning from state and images, evaluated in closed-loop simulation. Final checkpoints reached 18/20 Can and 17/20 vision-Lift successes in small pilots; validation loss alone was a poor guide to policy quality.</p>
     </div>
 
     <div class="project">
-      <div class="project-name"><a href="https://github.com/danhussey/brain-cancer-recurrence">Glioma Recurrence Risk Pipeline</a></div>
-      <p>MRI-only research pipeline for predicting where glioma may recur after surgery. It uses post-operative, pre-radiotherapy T1c and FLAIR MRI, maps later reviewed recurrence labels back into baseline space, and produces voxelwise recurrence-risk heatmaps plus QC reports.</p>
-    </div>
-
-    <div class="project">
-      <div class="project-name"><a href="https://github.com/danhussey/act_implementation">Action Chunking Transformer</a></div>
-      <p>Independent implementation of ACT for learned robotic manipulation policies.</p>
+      <h3 class="project-name"><a href="https://github.com/danhussey/raman-feasability">Raman spectral triage</a></h3>
+      <p>A signal-processing and reporting pipeline for checking whether neuro-oncology drug spectra can be separated from tissue and paraffin backgrounds. A first-pass screen to guide laboratory experiments, using public reference spectra and simulated mixtures.</p>
     </div>
   </section>
 
-  <section>
+  <section id="building">
+    <h2>Building</h2>
+
+    <div class="project">
+      <h3 class="project-name"><a href="https://senvaro.com/">Senvaro</a></h3>
+      <p>An AI medical scribe for Australian general practice. Records consultations with consent, transcribes them, and drafts structured notes for clinician review and sign-off, with Australian-hosted processing and audit trails.</p>
+      <p class="project-links"><a href="https://senvaro.com/demo">Try the demo</a></p>
+    </div>
+
+    <div class="project">
+      <h3 class="project-name"><a href="https://fact-checker-theta.vercel.app/">Fact Checker</a></h3>
+      <p>A live speech app that extracts factual claims and checks them as a conversation unfolds. Built around streaming transcription, structured model outputs, and duplicate suppression.</p>
+      <p class="project-links"><a href="https://github.com/danhussey/fact-checker">Source code</a></p>
+    </div>
+
+    <div class="project">
+      <h3 class="project-name"><a href="https://oncology-drug-deployability-score.vercel.app/">Oncology Drug Deployability Score</a></h3>
+      <p>A research beta exploring the practical barriers to delivering oncology medicines across countries. Shows evidence sources, missing-data ranges, and adjustable assumptions using a small demonstration dataset.</p>
+    </div>
+  </section>
+
+  <section id="writing">
     <h2>Writing</h2>
     <ul class="writing-list">
       <li>
-        <span class="title"><a href="https://danhussey.bearblog.dev/lumine-how-a-7b-model-plays-genshin-impact-for-5-hours/">Lumine: How a 7B Model Plays Genshin Impact for 5 Hours</a></span>
-        <span class="desc">What a small open model can and can't do as a long-horizon game-playing agent.</span>
-      </li>
-      <li>
         <span class="title"><a href="https://danhussey.bearblog.dev/craftsmanship-per-million-tokens/">Craftsmanship, per Million Tokens</a></span>
         <span class="desc">On what good engineering means when the marginal cost of code keeps falling.</span>
+      </li>
+      <li>
+        <span class="title"><a href="https://danhussey.bearblog.dev/lumine-how-a-7b-model-plays-genshin-impact-for-5-hours/">Lumine: How a 7B Model Plays Genshin Impact for 5 Hours</a></span>
+        <span class="desc">A look at how a small open model handles long-horizon game play.</span>
       </li>
       <li>
         <span class="title"><a href="https://danhussey.bearblog.dev/durable-advantages-in-the-ai-era/">Durable Advantages in the AI Era</a></span>
         <span class="desc">What remains valuable when software becomes easier to copy?</span>
       </li>
     </ul>
-    <div class="more"><a href="https://danhussey.bearblog.dev/blog/">More posts →</a></div>
+    <div class="more"><a href="https://danhussey.bearblog.dev/blog/">All posts on my Bear blog →</a></div>
+  </section>
+
+  <section>
+    <h2>More projects &amp; experiments</h2>
+    <ul class="other-projects">
+      <li><a href="https://github.com/danhussey/specguard-chem">SpecGuard-Chem</a> and <a href="https://github.com/danhussey/specguard-agent">SpecGuard</a> — Evaluation tools for rule following, verifier use, and accept/reject/abstain decisions, with deterministic scoring and replayable traces.</li>
+      <li><a href="https://github.com/danhussey/connectomic-demo">Autism connectome classification</a> — An archival neuroimaging study using XGBoost, SHAP, and held-out-site evaluation to examine generalisation across imaging centres.</li>
+      <li><a href="https://github.com/danhussey/gesture_recognition">Radar gesture recognition</a> — My engineering honours work on contact-free gesture recognition using recurrent neural networks and Doppler radar.</li>
+      <li><a href="https://github.com/danhussey/transportnsw-mcp">Transport NSW MCP</a> — Gives AI assistants tools to find stops, check departures, and read public-transport alerts.</li>
+      <li><a href="https://github.com/danhussey/code-pattern-brained">Pattern-Brained vs. Simple</a> — A ten-task prompting experiment: asking for liberal use of design patterns produced about 11× as many code tokens, with the outputs retained for inspection.</li>
+      <li><a href="https://github.com/danhussey/LessNote">LessNote</a> — An earlier macOS app for generating and organising flashcards from course material.</li>
+    </ul>
+    <div class="more"><a href="https://github.com/danhussey?tab=repositories">All public repositories →</a></div>
   </section>
 
   <section>
@@ -288,12 +353,12 @@
     <h2>Contact</h2>
     <div class="contact">
       <a href="mailto:Daniel.R.Hussey@gmail.com">Daniel.R.Hussey@gmail.com</a><br />
-      <a href="https://x.com/danrhuss">X</a><span class="sep">·</span><a href="https://substack.com/@danielrhussey">Substack</a><span class="sep">·</span><a href="https://github.com/danhussey">GitHub</a><span class="sep">·</span><a href="https://www.linkedin.com/in/danhussey1/">LinkedIn</a><span class="sep">·</span><a href="https://bear-images.sfo2.cdn.digitaloceanspaces.com/danhussey/daniel_hussey_resume_2026-05-08.pdf">Resume (PDF)</a>
+      <a href="https://x.com/danrhuss">X</a><span class="sep">·</span><a href="https://substack.com/@danielrhussey">Substack</a><span class="sep">·</span><a href="https://github.com/danhussey">GitHub</a><span class="sep">·</span><a href="https://www.linkedin.com/in/danhussey1/">LinkedIn</a><span class="sep">·</span><a href="https://bear-images.sfo2.cdn.digitaloceanspaces.com/danhussey/daniel_hussey_resume_2026-05-08.pdf">Resume (PDF, May 2026)</a>
     </div>
   </section>
 
   <footer>
-    Sydney, Australia
+    Sydney, Australia · Updated September 2026
   </footer>
 </body>
 </html>
