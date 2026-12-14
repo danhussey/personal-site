@@ -69,13 +69,6 @@
       line-height: 1.05;
     }
 
-    .tagline {
-      font-style: italic;
-      color: var(--muted);
-      font-size: 1.05rem;
-      margin: 0;
-    }
-
     .header-links {
       display: flex;
       flex-wrap: wrap;
@@ -243,9 +236,10 @@
 <body>
   <header>
     <h1>Daniel Hussey</h1>
-    <p class="tagline">Sydney — code, medicine, the future</p>
     <nav class="header-links" aria-label="Main navigation">
       <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#theses">Theses</a>
       <a href="#building">Building</a>
       <a href="#writing">Writing</a>
       <a href="https://danhussey.bearblog.dev/blog/">Blog →</a>
@@ -254,9 +248,8 @@
 
   <section>
     <h2>About</h2>
-    <p>I’m a machine learning and scientific software engineer, and a medical student in Sydney.</p>
-    <p>I build research pipelines, benchmarks, and tools across AI, robotics, and medicine. I care about strong baselines, reproducible experiments, and finding out what actually works. I’m especially interested in capable AI systems and labour automation.</p>
-    <p>Before medicine I studied mechatronic and space engineering, built software for mines, and analysed connectomes at a neurotech company. I wrote code for a cube-satellite payload (CUAVA-1) that got launched to low earth orbit by SpaceX and JAXA.</p>
+    <p>I’m a medical student in Sydney with a background in engineering and <a href="#research">machine learning</a>.</p>
+    <p>I studied <a href="#theses">mechatronic and space engineering</a> at the University of Sydney, built mining software, <a href="https://github.com/danhussey/connectomic-demo">analysed connectomes</a> and wrote code for the <a href="https://www.cuava.com.au/projects/cuava-1/">CUAVA-1 satellite</a>.</p>
   </section>
 
   <section id="research">
@@ -265,7 +258,7 @@
     <div class="project">
       <h3 class="project-name"><a href="https://github.com/danhussey/md-compound-prioritisation">Compound prioritisation</a></h3>
       <p>My MD research: a 91-task retrospective benchmark asking whether language models choose useful compounds under explicit constraints. Frozen data, saved model responses, and reproducible comparisons against conventional methods. Linear SVR still outperformed the best repaired LLM selections.</p>
-      <p class="project-links"><a href="https://github.com/danhussey/md-compound-prioritisation/blob/main/results/paired_bootstrap.csv">Latest comparisons</a> · <a href="https://github.com/danhussey/constrained-compound-prioritisation">Earlier benchmark framework</a></p>
+      <p class="project-links"><a href="docs/md-final-report.pdf">Final report (PDF)</a> · <a href="https://github.com/danhussey/md-compound-prioritisation/blob/main/results/paired_bootstrap.csv">Latest comparisons</a> · <a href="https://github.com/danhussey/constrained-compound-prioritisation">Earlier benchmark framework</a></p>
     </div>
 
     <div class="project">
@@ -288,6 +281,36 @@
     <div class="project">
       <h3 class="project-name"><a href="https://github.com/danhussey/raman-feasability">Raman spectral triage</a></h3>
       <p>A signal-processing and reporting pipeline for checking whether neuro-oncology drug spectra can be separated from tissue and paraffin backgrounds. A first-pass screen to guide laboratory experiments, using public reference spectra and simulated mixtures.</p>
+    </div>
+  </section>
+
+  <section id="publications">
+    <h2>Publications</h2>
+
+    <div class="project">
+      <h3 class="project-name"><a href="https://digitalcommons.usu.edu/smallsat/2021/all2021/238/">The CUAVA-1 CubeSat – a pathfinder satellite for remote sensing and Earth observation</a></h3>
+      <p>X. Bai et al., including <strong>D. R. Hussey</strong><br>
+        35th Annual Small Satellite Conference, 2021</p>
+      <p class="project-links">My contribution was <a href="https://www.cuava.com.au/projects/cuava-1/">radiation counter software design</a>.</p>
+    </div>
+  </section>
+
+  <section id="theses">
+    <h2>Theses</h2>
+
+    <div class="project">
+      <h3 class="project-name"><a href="docs/md-final-report.pdf">Language models for selecting lead-optimisation compounds under molecular constraints</a></h3>
+      <p>MD Project Final Report, University of Sydney, 2026<br>
+        Supervised by Professor Thomas Balle and Associate Professor Slade Matthews.</p>
+      <p class="project-links"><a href="docs/md-final-report.pdf">Final report (PDF, 1.5 MB)</a></p>
+    </div>
+
+    <div class="project">
+      <h3 class="project-name"><a href="docs/doppler-radar-gesture-recognition.pdf">Doppler RADAR Gesture Recognition</a></h3>
+      <p>Bachelor of Engineering Honours, University of Sydney, 2019<br>
+        Supervised by Dr Graham Brooker.</p>
+      <p>I used recurrent neural networks to recognise hand gestures from Doppler radar signals.</p>
+      <p class="project-links"><a href="docs/doppler-radar-gesture-recognition.pdf">Thesis (PDF, 7 MB)</a></p>
     </div>
   </section>
 
@@ -340,7 +363,6 @@
     <ul class="other-projects">
       <li><a href="https://github.com/danhussey/specguard-chem">SpecGuard-Chem</a> and <a href="https://github.com/danhussey/specguard-agent">SpecGuard</a> — Evaluation tools for rule following, verifier use, and accept/reject/abstain decisions, with deterministic scoring and replayable traces.</li>
       <li><a href="https://github.com/danhussey/connectomic-demo">Autism connectome classification</a> — An archival neuroimaging study using XGBoost, SHAP, and held-out-site evaluation to examine generalisation across imaging centres.</li>
-      <li><a href="https://github.com/danhussey/gesture_recognition">Radar gesture recognition</a> — My engineering honours work on contact-free gesture recognition using recurrent neural networks and Doppler radar.</li>
       <li><a href="https://github.com/danhussey/transportnsw-mcp">Transport NSW MCP</a> — Gives AI assistants tools to find stops, check departures, and read public-transport alerts.</li>
       <li><a href="https://github.com/danhussey/code-pattern-brained">Pattern-Brained vs. Simple</a> — A ten-task prompting experiment: asking for liberal use of design patterns produced about 11× as many code tokens, with the outputs retained for inspection.</li>
       <li><a href="https://github.com/danhussey/LessNote">LessNote</a> — An earlier macOS app for generating and organising flashcards from course material.</li>
@@ -350,7 +372,9 @@
 
   <section>
     <h2>Interests</h2>
-    <p>Artificial general intelligence. Generalised robotics. Space colonisation. Longevity and precision medicine, oncology. Neuroscience and connectomics. Economics and incentives, the wealth of individuals and nations. Decentralised, permissionless money.</p>
+    <p>I’m interested in artificial general intelligence, generalised robotics and space colonisation.</p>
+    <p>In medicine, I’m drawn to longevity, precision medicine and oncology. I’m also interested in neuroscience and connectomics.</p>
+    <p>I like thinking about how incentives shape the wealth of individuals and nations, and what decentralised, permissionless money makes possible.</p>
   </section>
 
   <section>
@@ -362,7 +386,7 @@
   </section>
 
   <footer>
-    Sydney, Australia · Updated September 2026
+    Sydney, Australia · Updated December 2026
   </footer>
 </body>
 </html>
